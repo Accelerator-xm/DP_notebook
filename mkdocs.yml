@@ -1,5 +1,5 @@
 site_name: 深度学习 · 实验与笔记
-site_description: 从 MNIST 卷积网络开始，用代码、图解与实验记录学习深度学习。
+site_description: 从手写数字识别到机器翻译，用代码、图解与实验记录学习深度学习。
 site_url: !ENV [MKDOCS_SITE_URL, 'http://127.0.0.1:8002/']
 repo_url: !ENV [MKDOCS_REPO_URL, 'https://github.com/Accelerator-xm/DP_notebook']
 repo_name: DP_notebook
@@ -71,3 +71,15 @@ nav:
       - 卷积网络: 1_mnist_cnn/cnn.md
       - 训练与梯度: 1_mnist_cnn/training.md
       - 评估与误差分析: 1_mnist_cnn/evaluation.md
+  - '02 · CIFAR-10 图像分类':
+      - 实验入口: 2_cifar10_vit/index.md
+      - 图像分块与注意力: 2_cifar10_vit/model.md
+      - 训练结果与误分类: 2_cifar10_vit/evaluation.md
+  - '03 · 唐诗续写':
+      - 实验入口: 3_tang_lstm/index.md
+      - 字符序列与 LSTM: 3_tang_lstm/model.md
+      - 填充对照与生成样例: 3_tang_lstm/evaluation.md
+  - '04 · Transformer 中译英':
+      - 实验入口: 4_transformer_translation/index.md
+      - 编解码器与掩码: 4_transformer_translation/model.md
+      - BLEU 与翻译样例: 4_transformer_translation/evaluation.md

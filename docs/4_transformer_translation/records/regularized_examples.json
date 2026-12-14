@@ -1,0 +1,14 @@
+[
+  {
+    "index": 0,
+    "source": "第二 , 综合治理 .",
+    "reference": "second , comprehensive management .",
+    "hypothesis": "second , comprehensively comprehensively managing the economy ."
+  },
+  {
+    "index": 2,
+    "source": "第二十 中国人民 银行 设立 人民币 发行 库 , 在 其 分支 机构 设立 分支 库 , 负责 保管 人民币 发行 基金 .",
+    "reference": "article 20 the people 's bank of china sets up the renminbi issuance treasury and branch treasuries in its branch institutions to be in charge of the safekeeping of the renminbi issuance funds .",
+    "hypothesis": "article 20 the people 's bank of china set up branches in the reservoir area , and the company is responsible for the issuance of the renminbi under the name of the issuance of the funds ."
+  }
+]

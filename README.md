@@ -9,10 +9,11 @@
 | 实验 | Demo | 笔记 |
 | --- | --- | --- |
 | 01 · MNIST 手写数字识别 | [code/1_mnist_cnn](code/1_mnist_cnn/) | [实验入口](docs/1_mnist_cnn/index.md)、[数据与张量](docs/1_mnist_cnn/data.md)、[卷积网络](docs/1_mnist_cnn/cnn.md)、[训练与梯度](docs/1_mnist_cnn/training.md)、[评估与误差分析](docs/1_mnist_cnn/evaluation.md) |
+| 02 · CIFAR-10 图像分类 | [code/2_cifar10_vit](code/2_cifar10_vit/) | [实验入口](docs/2_cifar10_vit/index.md)、[图像分块与注意力](docs/2_cifar10_vit/model.md)、[训练结果与误分类](docs/2_cifar10_vit/evaluation.md) |
+| 03 · 唐诗续写 | [code/3_tang_lstm](code/3_tang_lstm/) | [实验入口](docs/3_tang_lstm/index.md)、[字符序列与 LSTM](docs/3_tang_lstm/model.md)、[填充对照与生成样例](docs/3_tang_lstm/evaluation.md) |
+| 04 · Transformer 中译英 | [code/4_transformer_translation](code/4_transformer_translation/) | [实验入口](docs/4_transformer_translation/index.md)、[编解码器与掩码](docs/4_transformer_translation/model.md)、[BLEU 与翻译样例](docs/4_transformer_translation/evaluation.md) |
 
-`code/` 与 `docs/` 按相同实验名称对应。基础知识在第一次涉及的实验中解释，后续实验通过链接引用，只补充新的模型、方法与观察，避免反复重写相同内容。
-
-当前保留已有六个 Python 文件及其注释。笔记包含原理示意图，以及依据原实验记录绘制的学习曲线、混淆矩阵、错误样例和特征图。图注区分示意计算与真实结果；98.92% 是一次已保存实验的结果，重新训练不保证得到同一数值。
+`code/` 与 `docs/` 按实验名称对应。各章的 `assets/` 存放配图，`records/` 保留课程提交版的配置、指标、训练曲线数据和样例。
 
 ## 运行 MNIST Demo
 
@@ -29,6 +30,12 @@ python code/1_mnist_cnn/evaluate.py
 上述安装适用于 Linux / Windows 的 CPU 环境。使用 NVIDIA GPU 时，首次安装可按 [PyTorch 官方安装说明](https://pytorch.org/get-started/previous-versions/) 选择与驱动适配的 CUDA 安装包；原实验记录使用 PyTorch 2.14.1、torchvision 0.29.1 的 CUDA 12.6 版本。代码通过 `torch.cuda.is_available()` 自动选择 CUDA 或 CPU。
 
 首次训练会下载 MNIST 到 `code/1_mnist_cnn/data/`，随后将权重、训练曲线数据和最终指标写入 `code/1_mnist_cnn/results/`。评估入口读取刚保存的 `cnn.pth`，因此需要先训练。再次训练会更新结果目录；笔记中的历史实验记录保存在 `docs/1_mnist_cnn/records/`，与新运行结果分开。
+
+## 运行实验 02–04
+
+可以直接使用已有的 `deeplearn` 环境。新建环境时用 Python 3.11，按需安装各实验目录里的 `requirements.txt`。依赖文件沿用课程的 CUDA 12.6 安装源。训练及推理脚本会自动选择 CUDA 或 CPU。
+
+每章的实验入口列出了数据位置、运行命令和已有权重的放置方式。CIFAR-10 可自动下载，唐诗和翻译使用课程提供的数据文件。新运行的产物写入各实验的 `results/`，课程数据放在对应的 `data/`。
 
 ## 本地阅读笔记
 
@@ -54,21 +61,18 @@ python -m mkdocs serve --dev-addr 127.0.0.1:8002
 ```text
 DP_notebook/
 ├── code/
-│   └── 1_mnist_cnn/             # 实验一的原始 Python 代码
+│   ├── 1_mnist_cnn/
+│   ├── 2_cifar10_vit/
+│   ├── 3_tang_lstm/
+│   └── 4_transformer_translation/
 ├── docs/
 │   ├── index.md                # 实验入口与知识导航
 │   ├── 1_mnist_cnn/
-│   │   ├── index.md            # 实验与知识点的对应关系
-│   │   ├── data.md             # 数据、张量与批次
-│   │   ├── cnn.md              # 卷积、激活、池化与分类
-│   │   ├── training.md         # 损失、梯度与参数更新
-│   │   ├── evaluation.md       # 指标、误差与泛化
-│   │   ├── assets/             # 原理图和实验分析图
-│   │   └── records/            # 原实验的 CSV / JSON 记录
+│   ├── 2_cifar10_vit/
+│   ├── 3_tang_lstm/
+│   ├── 4_transformer_translation/
 │   └── assets/                 # 网站图标与样式
 ├── .github/workflows/docs.yml  # 文档检查与 Pages 发布
 ├── mkdocs.yml                  # 主题、导航与搜索
 └── requirements-docs.txt       # 文档构建依赖
 ```
-
-新增实验时，创建同名的 `code/2_实验名/`、`docs/2_实验名/`，并在 `mkdocs.yml` 加入导航。已有知识点可直接链接到第一篇对应章节；实验产生的数据和权重保留在本地，计划展示的分析图与记录放入相应笔记目录。

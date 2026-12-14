@@ -1,0 +1,23 @@
+{
+  "split": "test",
+  "pairs": 1000,
+  "best_epoch": 11,
+  "decoding": "greedy",
+  "max_gen_len": 100,
+  "device": "cuda",
+  "directions": {
+    "zh-en": {
+      "bleu4": 19.749006599386263,
+      "signature": "nrefs:1|case:mixed|eff:no|tok:none|smooth:exp|version:2.6.0",
+      "precisions": [
+        53.93447302483428,
+        25.857381506108947,
+        14.690643096616885,
+        8.808580742402468
+      ],
+      "brevity_penalty": 0.9581771775419486,
+      "meets_requirement": true
+    }
+  },
+  "meets_requirement": true
+}

@@ -1,0 +1,13 @@
+{
+  "train_pairs": 100000,
+  "valid_pairs": 400,
+  "test_pairs": 1000,
+  "src_vocab_size": 53713,
+  "target_vocab_size": 35029,
+  "training_directions": [
+    "zh-en"
+  ],
+  "max_seq_len": 200,
+  "max_content_tokens": 198,
+  "vocab_source": "training pairs only"
+}
