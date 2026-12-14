@@ -1,0 +1,21 @@
+{
+  "epochs": 25,
+  "batch_size": 64,
+  "lr": 0.001,
+  "seed": 42,
+  "num_workers": 2,
+  "cpu_threads": 4,
+  "embedding_dim": 256,
+  "hidden_dim": 384,
+  "num_layers": 2,
+  "dropout": 0.1,
+  "optimizer": "Adam",
+  "loss": "CrossEntropyLoss",
+  "grad_clip": 1.0,
+  "mixed_precision": false,
+  "scheduler": null,
+  "vocab_size": 8293,
+  "train_size": 50787,
+  "test_size": 5644,
+  "parameters": 6521701
+}

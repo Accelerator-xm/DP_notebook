@@ -1,0 +1,9 @@
+{
+  "loss": 4.597890029034204,
+  "perplexity": 99.27462791967392,
+  "token_accuracy": 0.261028477296346,
+  "tokens": 310809,
+  "best_epoch": 17,
+  "test_size": 5644,
+  "device": "cuda"
+}
