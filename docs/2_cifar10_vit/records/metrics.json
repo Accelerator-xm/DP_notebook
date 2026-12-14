@@ -1,0 +1,25 @@
+{
+  "test_accuracy": 0.8723,
+  "correct": 8723,
+  "test_size": 10000,
+  "test_loss": 0.49345003105700014,
+  "loss_average": "batch",
+  "dataset_split": "official",
+  "best_epoch": 124,
+  "checkpoint_test_accuracy": 0.8723,
+  "macro_f1": 0.8721385579824743,
+  "per_class_recall": [
+    0.883,
+    0.943,
+    0.818,
+    0.75,
+    0.865,
+    0.808,
+    0.911,
+    0.89,
+    0.934,
+    0.921
+  ],
+  "meets_requirement": true,
+  "device": "cuda"
+}
